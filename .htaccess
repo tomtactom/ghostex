@@ -1,0 +1,6 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(index\.php)?$ - [E=GHOSTEX_ROUTES:1]
+    RewriteRule ^erleben/?$ index.php?seite=betroffene [L]
+    RewriteRule ^rueckzug/?$ index.php?seite=kontaktabbruch [L]
+</IfModule>

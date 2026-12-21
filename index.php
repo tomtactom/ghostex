@@ -14,4 +14,8 @@ if (!is_string($page) || !isset($pages[$page])) {
 }
 
 $title = $pages[$page] ?? 'Seite nicht gefunden';
+$links = isset($_SERVER['GHOSTEX_ROUTES'])
+    ? ['start' => '/', 'betroffene' => '/erleben', 'kontaktabbruch' => '/rueckzug']
+    : ['start' => '/', 'betroffene' => '/?seite=betroffene', 'kontaktabbruch' => '/?seite=kontaktabbruch'];
+
 require __DIR__ . '/inc/layout.php';
