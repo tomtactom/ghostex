@@ -78,3 +78,41 @@ body:not(.start) .guide { max-width: 70rem; margin-inline: auto }
 .contact summary { color: var(--ink); font: inherit; letter-spacing: normal }
 .contact details[open] { background: color-mix(in srgb, var(--accent) 6%, transparent); padding-inline: .8rem }
 .messages button:disabled { opacity: .6; cursor: default }
+
+/* Topic links are separate from the page link and never include notes. */
+.current > span { flex-basis: 100%; line-height: 1.4 }
+.current .topic-share { max-width: 100%; min-width: 0 }
+.topic-share .copy { min-height: 44px }
+.topic-share [role="status"]:not(:empty) { display: block }
+.reading .notiz { margin-block: 1.4rem; border-color: var(--accent) }
+.notiz label { display: block; margin-block: 1.1rem; line-height: 1.45 }
+.notiz textarea {
+    margin-top: .5rem;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-left: 2px solid var(--accent);
+    background-image: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #2025382e calc(2rem - 1px) 2rem);
+    padding: 0 .75rem;
+    line-height: 2rem;
+    resize: vertical;
+}
+.notiz textarea:focus, .messages textarea:focus { outline: 2px solid var(--accent); outline-offset: 3px }
+.notiz p, .clear-note { font-size: 1rem }
+.clear-note { min-height: 44px; text-decoration: underline; text-underline-offset: .22em; color: var(--accent) }
+#abschied:not([hidden]):has(.invitation[hidden]) ~ .paused { display: none }
+.contact:has([data-rest][open]) + .messages { display: none }
+@media screen and (max-width: 46rem) {
+    body:not(.start) .opening { grid-template-columns: minmax(0,1fr) 4.5rem; gap: .6rem; text-align: left }
+    body:not(.start) .opening > div { display: contents }
+    body:not(.start) .opening .eyebrow { grid-column: 1; margin: 0; justify-self: start }
+    body:not(.start) .opening h1 { grid-column: 1; font-size: clamp(1.7rem,7.7vw,2.7rem); justify-self: start }
+    body:not(.start) .opening .intro { grid-column: 1/-1; margin: .4rem 0 0; max-width: none; justify-self: start; text-wrap: pretty }
+    body:not(.start) .profiles { grid-column: 2; grid-row: 1/3; stroke-width: 2px }
+    .topics { margin-top: 1.3rem }
+    .topics a { min-height: 3rem; padding-block: .6rem }
+    .current { column-gap: .8rem }
+}
+@media print {
+    .notiz, .topic-share, .messages textarea { display: none }
+}

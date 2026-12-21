@@ -37,11 +37,27 @@
     <h2>Wie verabschiede ich mich allein?</h2>
     <p>„Wenn ich gewusst hätte, dass wir uns an dem Abend zum letzten Mal sehen, hätte ich dir noch gesagt …“</p>
     <p>Wenn du magst, schreib den Satz für dich weiter. Was wirst du vermissen? Worüber bist du noch sauer? Der Brief bleibt bei dir. Auch die Stellen, die du der anderen Person nie so sagen würdest.</p>
+    <?php
+    $prompts = ['Das hätte ich dir gern noch gesagt …', 'Was mir fehlen wird …', 'Was ich mir für die nächste Woche wünsche …'];
+    require __DIR__ . '/../notiz.php';
+    ?>
     <p>Gerade an den Tagen, an denen ihr euch sonst gesehen habt, kann die Lücke groß sein. Wem könntest du erzählen, wie eure Dienstage waren?</p>
 </section>
 <section id="wieder" tabindex="-1">
     <h2>Wochen später kommt ein „Hey“.</h2>
     <p>Du freust dich. Und merkst, wie du schon wieder auf die nächste Nachricht wartest. Wie viel Nähe möchtest du jetzt eigentlich?</p>
-    <p>„Ich freu mich, von dir zu hören. Bevor wir uns wieder verabreden, würde ich gern verstehen, warum du damals weg warst.“</p>
+    <details>
+        <summary>Ich möchte erst darüber reden, was los war.</summary>
+        <p>„Ich freu mich, von dir zu hören. Bevor wir uns wieder verabreden, würde ich gern verstehen, warum du damals weg warst.“</p>
+        <p>Was passiert, wenn du erzählst, wie es dir ging? Hört die Person zu? Hält sie sich an das, was ihr verabredet?</p>
+    </details>
+    <details>
+        <summary>Ich weiß noch gar nicht, was ich will.</summary>
+        <p>Du kannst die Nachricht erst mal liegen lassen. Wenn du kurz reagieren möchtest, reicht auch „Deine Nachricht kam für mich ziemlich überraschend. Ich brauch ein bisschen Zeit.“</p>
+    </details>
+    <details>
+        <summary>Für mich ist es vorbei.</summary>
+        <p>„Ich möchte den Kontakt nicht wieder aufnehmen. Bitte schreib mir nicht mehr.“</p>
+    </details>
     <p>Ist das schon öfter so gelaufen? Du kannst eine Einladung ausschlagen, den Chat stummschalten oder den Kontakt ganz beenden. Auch eine Nachricht, über die du dich gefreut hast, kann erst mal unbeantwortet bleiben.</p>
 </section>

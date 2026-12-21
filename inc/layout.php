@@ -21,7 +21,7 @@ if (!isset($pages, $page, $title, $links)) {
         <meta property="og:image" content="https://ghostex.fulgens.de/assets/img/ghostex.png">
         <meta property="og:image:alt" content="Zwei einander zugewandte Gesichter aus blauen und terrakottafarbenen Linien">
     <?php endif; ?>
-    <link rel="stylesheet" href="/assets/css/guide.css">
+    <link rel="stylesheet" href="/assets/css/guide.css?v=2">
 </head>
 <body id="oben" class="<?= $page === '404' ? 'error' : $page ?>">
     <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -62,11 +62,15 @@ if (!isset($pages, $page, $title, $links)) {
         <?php if (isset($pages[$page])): ?>
             <div class="guide">
             <?php if ($page !== 'start') require __DIR__ . '/guide.php'; ?>
-            <div class="reading" id="lesen" tabindex="-1">
+            <div class="reading" id="lesen" tabindex="-1" role="region" aria-label="Lesebereich">
                 <?php if ($page !== 'start'): ?>
                     <div class="current" hidden>
                         <span></span>
                         <a href="#auswahl">Auswahl ändern</a>
+                        <div class="topic-share" hidden>
+                            <button type="button" class="copy" data-topic data-path="<?= $links[$page] ?>">Themenlink kopieren</button>
+                            <span role="status"></span>
+                        </div>
                     </div>
                 <?php endif; ?>
                 <?php require __DIR__ . '/pages/' . $page . '.php'; ?>
@@ -93,9 +97,9 @@ if (!isset($pages, $page, $title, $links)) {
         <?php endif; ?>
     </footer>
     <script src="/assets/menu.js" defer></script>
-    <script src="/assets/copy.js?v=2" defer></script>
+    <script src="/assets/copy.js?v=3" defer></script>
     <?php if (isset($pages[$page]) && $page !== 'start'): ?>
-        <script src="/assets/guide.js" defer></script>
+        <script src="/assets/guide.js?v=2" defer></script>
     <?php endif; ?>
 </body>
 </html>

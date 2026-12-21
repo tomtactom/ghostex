@@ -8,8 +8,10 @@
     const next = follow.querySelector('[data-next]');
 
     function render(hash, move) {
+        bar.querySelector('[role="status"]').replaceChildren();
         if (hash === "#oben" || hash === "#inhalt") return;
         const choice = choices.get(hash);
+        reading.setAttribute('aria-label', choice?.textContent.trim() || 'Lesebereich');
         const filtered = choice && hash !== '#lesen';
         for (const [key, link] of choices) {
             if (choice && key === hash) link.setAttribute('aria-current', 'location');
@@ -57,7 +59,16 @@ for (const contact of document.querySelectorAll('.contact')) {
             if (choice.open) {
                 for (const other of choices) if (other !== choice) other.open = false;
             }
-            examples.hidden = !!contact.querySelector('[data-rest][open]');
+            const rest = !!contact.querySelector('[data-rest][open]');
+            examples.hidden = rest;
+            const invitation = document.querySelector('.invitation');
+            if (invitation) {
+                invitation.hidden = rest;
+                document.querySelector('.pause').hidden = !rest;
+                for (const id of ['gespraech', 'gehen']) {
+                    document.getElementById(id).classList.toggle('paused', rest);
+                }
+            }
         });
     }
 }

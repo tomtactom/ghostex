@@ -21,6 +21,8 @@ for (const button of document.querySelectorAll('.copy')) {
         quote.after(editor, hint, edit);
         edit.addEventListener('click', () => {
             const opening = editor.hidden;
+            if (!opening && editor.value !== quote.textContent.trim() &&
+                !window.confirm('Deine Änderungen verwerfen und zum Beispiel zurückkehren?')) return;
             status.textContent = '';
             editor.value = opening ? quote.textContent.trim() : '';
             editor.hidden = hint.hidden = !opening;
@@ -40,11 +42,13 @@ for (const button of document.querySelectorAll('.copy')) {
 
     button.addEventListener('click', async () => {
         status.textContent = '';
-        const text = path ? new URL(path, location.origin).href :
+        const topic = button.hasAttribute('data-topic') ?
+            document.querySelector('.topics [aria-current]') : null;
+        const text = path ? new URL(path + (topic?.hash || ''), location.origin).href :
             (editor.hidden ? quote.textContent.trim() : editor.value);
         try {
             await navigator.clipboard.writeText(text);
-            status.textContent = path ? 'Link kopiert.' : 'Text kopiert.';
+            status.textContent = topic ? 'Themenlink kopiert.' : path ? 'Seitenlink kopiert.' : 'Text kopiert.';
         } catch {
             // Auch ohne Zwischenablage-Zugriff kann der Text ausgewählt werden.
             const field = document.createElement('textarea');
@@ -57,5 +61,17 @@ for (const button of document.querySelectorAll('.copy')) {
             field.focus();
             field.select();
         }
+    });
+}
+
+for (const clear of document.querySelectorAll('.clear-note')) {
+    const fields = [...clear.parentElement.querySelectorAll('textarea')];
+    const update = () => { clear.hidden = !fields.some(field => field.value); };
+    for (const field of fields) field.addEventListener('input', update);
+    clear.addEventListener('click', () => {
+        if (!window.confirm('Alle Notizen in diesem Abschnitt löschen?')) return;
+        for (const field of fields) field.value = '';
+        update();
+        fields[0].focus();
     });
 }

@@ -1,19 +1,33 @@
 <?php if (!isset($links[$page])) { http_response_code(404); exit; } ?>
 <section id="perspektive" tabindex="-1">
     <h2>Was kam bei der anderen Person an?</h2>
-    <p>Für dich war die Freundschaft vielleicht schon seit Wochen vorbei. Wann hätte die andere Person das merken können? Woran erinnerst du dich, wenn du an euer letztes Treffen denkst?</p>
-    <p>Wenn das ein „Bis Dienstag“ war, hat sie sich den Nachmittag womöglich freigehalten. Und als du auch auf „Alles okay bei dir?“ nicht reagiert hast, hat sie sich vielleicht ernsthaft Sorgen gemacht.</p>
-    <p>Wie es für sie war, weißt du erst, wenn sie es dir erzählt. Falls sie das möchte.</p>
+    <p>Was war das Letzte, das du der anderen Person gesagt hast? Wenn es „Bis Dienstag“ war, hat sie sich den Nachmittag womöglich freigehalten.</p>
+    <p>Du weißt, was seitdem bei dir los war. Was davon wusste sie?</p>
+    <details>
+        <summary>Ich brauchte einfach eine Pause.</summary>
+        <p>Als du das Handy weggelegt hast, warst du vielleicht erst mal erleichtert. Wer dir „Alles okay bei dir?“ geschrieben hat, hat sich womöglich genau in dem Moment Sorgen gemacht.</p>
+        <p>Falls du wieder Kontakt möchtest, könntest du fragen „Wie war das für dich, als du so lange nichts von mir gehört hast?“ Lass dir erzählen, was du bisher nur vermuten kannst.</p>
+    </details>
+    <details>
+        <summary>Für mich war es schon länger vorbei.</summary>
+        <p>Du hattest Zeit, dich an den Gedanken zu gewöhnen. Woran hätte die andere Person erkennen können, dass du die Freundschaft beenden möchtest?</p>
+        <p>Wenn ihr darüber sprecht, kann die Nachricht für sie ganz neu sein. Vielleicht fallen ihr die Fragen dazu erst auf dem Heimweg ein.</p>
+    </details>
     <p>Hast du dich zurückgezogen, weil du dich unsicher fühlst? <a href="#schutz">Hier geht es um deinen Schutz.</a></p>
 </section>
 <section id="verantwortung" tabindex="-1">
     <h2>„Das ist mir inzwischen so peinlich.“</h2>
-    <p>Du tippst „Sorry, bei mir war so viel los“. Stimmt ja auch. Was fehlt, ist der Teil, der mit euch beiden zu tun hat.</p>
+    <p>„Sorry, bei mir war so viel los.“ Das kann stimmen. Wenn du dich vor einem Abschied gedrückt hast, könntest du auch das aussprechen.</p>
     <p>„Du hast mich zweimal gefragt, ob wir uns noch sehen. Ich wusste schon, dass ich das nicht mehr möchte. Ich hab mich vor dem Gespräch gedrückt und dich warten lassen. Das tut mir leid.“</p>
     <p>Was davon trifft auf dich zu? Wenn du selbst noch unsicher bist, sag genau das. Und wenn du um Entschuldigung bittest, gib der anderen Person Zeit. Auch ein „Ich bin immer noch sauer“ kann die Antwort sein.</p>
 </section>
 <section id="abschied" tabindex="-1">
     <h2>Ich würde mich gern persönlich verabschieden.</h2>
+    <div class="pause" hidden>
+        <p>Du hast angegeben, dass du schon auf eine Antwort wartest oder eine Kontaktgrenze besteht. Lass der anderen Person den Abstand. Du kannst dich auch für dich selbst verabschieden.</p>
+        <a href="#nachrichten">Meine Angabe ansehen oder ändern</a>
+    </div>
+    <div class="invitation">
     <p>Ein „Können wir uns mal treffen?“ kann nach einem Neuanfang klingen. Wenn deine Entscheidung feststeht, sag schon bei der Einladung, worum es dir geht.</p>
     <p>Hat die Person dich um Abstand gebeten oder blockiert? Dann lass es dabei. Auch wenn du dich gern noch entschuldigen würdest.</p>
     <details>
@@ -27,10 +41,15 @@
     ];
     require __DIR__ . '/../messages.php';
     ?>
+    </div>
 </section>
 <section id="gespraech" tabindex="-1">
     <h2>Und dann steht ihr voreinander.</h2>
     <p>Ihr habt euch beide für ein Abschiedsgespräch entschieden.</p>
+    <?php
+    $prompts = ['Wofür möchte ich mich entschuldigen?', 'Was würde ich gern von dir erfahren?', 'Was kann ich dir für die Zeit danach ehrlich zusagen?'];
+    require __DIR__ . '/../notiz.php';
+    ?>
     <p>Ihr redet fünf Minuten über die Baustelle vor dem Café. Irgendwann fällt dir auf, dass du schon wieder darauf wartest, dass die andere Person anfängt.</p>
     <p>„Ich weiß gerade nicht, wie ich anfangen kann. Du hast mich gefragt, ob alles okay ist, und ich hab dich einfach hängen lassen. Das tut mir leid.“</p>
     <p>Wie geht es weiter, wenn die Antwort wehtut?</p>
