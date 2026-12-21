@@ -9,19 +9,7 @@ if (!isset($pages, $page, $title, $links)) {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Wenn der Kontakt abbricht und Fragen offenbleiben. Zwei Perspektiven auf Ghosting in Freundschaft und Dating, mit Worten für eine Nachricht oder einen Abschied.">
-    <title><?= htmlspecialchars($title) ?> · Ghostex</title>
-    <link rel="icon" href="/assets/img/zeichen.svg">
-    <link rel="stylesheet" href="/assets/css/style.css">
-    <?php if (isset($links[$page])): ?>
-        <meta property="og:type" content="website">
-        <meta property="og:locale" content="de_DE">
-        <meta property="og:title" content="Ghostex – Zwei Perspektiven auf Ghosting">
-        <meta property="og:url" content="https://ghostex.fulgens.de<?= $links[$page] ?>">
-        <meta property="og:image" content="https://ghostex.fulgens.de/assets/img/ghostex.png">
-        <meta property="og:image:alt" content="Zwei einander zugewandte Gesichter aus blauen und terrakottafarbenen Linien">
-    <?php endif; ?>
-    <link rel="stylesheet" href="/assets/css/guide.css?v=2">
+    <?php require __DIR__ . '/meta.php'; ?>
 </head>
 <body id="oben" class="<?= $page === '404' ? 'error' : $page ?>">
     <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -39,6 +27,9 @@ if (!isset($pages, $page, $title, $links)) {
         </details>
     </header>
     <main id="inhalt">
+        <?php if ($legal): ?>
+            <?php require __DIR__ . '/legal.php'; ?>
+        <?php else: ?>
         <div class="opening">
             <div>
                 <p class="eyebrow"><?= $page === 'start' ? 'Freundschaft &amp; Dating' : 'Ghosting' ?></p>
@@ -86,9 +77,15 @@ if (!isset($pages, $page, $title, $links)) {
             </div>
             <?php if ($page !== 'start') require __DIR__ . '/paths.php'; ?>
         <?php endif; ?>
+        <?php endif; ?>
     </main>
     <footer>
         <a href="#oben">Nach oben</a>
+        <nav class="info" aria-label="Über die Website">
+            <?php foreach ($documents as $slug => $label): ?>
+                <a href="/<?= $slug ?>.php"<?= $page === $slug ? ' aria-current="page"' : '' ?>><?= $label ?></a>
+            <?php endforeach; ?>
+        </nav>
         <?php if (isset($links[$page])): ?>
             <div class="share" hidden>
                 <button type="button" class="copy" data-path="<?= $links[$page] ?>">Seitenlink kopieren</button>

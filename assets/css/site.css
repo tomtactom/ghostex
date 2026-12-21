@@ -1,0 +1,30 @@
+footer { gap: .5rem 1.5rem; border-top: var(--rule); padding-top: .75rem; align-items: baseline }
+.info { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem }
+.info [aria-current] { text-decoration-thickness: .16em }
+.legal { margin-block: clamp(2rem,6vw,5rem); max-width: 62ch }
+.legal h1 { font-size: clamp(2rem,7vw,3.8rem) }
+.legal h2 { font-size: clamp(1.45rem,4vw,2rem); margin-top: 1.6em }
+.legal dt { color: var(--accent); margin-top: 1em }
+.legal dd { margin: 0 }
+.info [href="/impressum.php"] { --icon: url(../img/impressum.svg) }
+.info [href="/datenschutz.php"] { --icon: url(../img/datenschutz.svg) }
+footer > a { --icon: url(../img/oben.svg) }
+.copy { --icon: url(../img/kopieren.svg) }
+.betroffene .notiz { --icon: url(../img/brief.svg) }
+.kontaktabbruch .notiz { --icon: url(../img/gespraech.svg) }
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+    footer a::before, .copy::before, .notiz summary::before {
+        content: "";
+        display: inline-block;
+        vertical-align: -.16em;
+        width: 1.12em;
+        height: 1.12em;
+        margin-right: .38em;
+        flex-shrink: 0;
+        background: currentColor;
+        -webkit-mask: var(--icon) center / contain no-repeat;
+        mask: var(--icon) center / contain no-repeat;
+    }
+    .notiz summary::before { margin-right: 0 }
+    .notiz summary::after { margin-left: auto }
+}

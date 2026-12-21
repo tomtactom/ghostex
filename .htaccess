@@ -4,3 +4,8 @@
     RewriteRule ^erleben/?$ index.php?seite=betroffene [L]
     RewriteRule ^rueckzug/?$ index.php?seite=kontaktabbruch [L]
 </IfModule>
+
+# Public pages include these files locally.
+<IfModule mod_rewrite.c>
+    RewriteRule ^(?:inc|scripts|tests|\.git|\.github)(?:/|$) - [F,NC]
+</IfModule>

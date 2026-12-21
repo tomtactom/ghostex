@@ -1,0 +1,12 @@
+/inc/settings.inc.php*
+/inc/.settings.inc.php*
+.env
+.env.*
+*.log
+*.swp
+*~
+.DS_Store
+.idea/
+.vscode/
+/ghostex-*.zip
+/ghostex-*.zip.sha256
