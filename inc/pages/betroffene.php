@@ -1,5 +1,5 @@
 <?php if (!isset($links[$page])) { http_response_code(404); exit; } ?>
-<section>
+<section id="zweifel" tabindex="-1">
     <h2>„War beim letzten Mal irgendwas?“</h2>
     <p>Ihr habt euch an der Tür noch ewig festgequatscht. Jetzt liest du eure letzten Nachrichten durch und suchst die Stelle, an der sich etwas verändert hat.</p>
     <p>Wenn du dabei irgendwann bei „Ich war wohl zu anstrengend“ landest, lohnt sich ein Blick auf das, was du tatsächlich weißt. Du hast gefragt, ob ihr euch wiederseht. Eine Antwort steht aus. Was die andere Person über dich denkt, geht daraus nicht hervor.</p>
@@ -22,7 +22,8 @@
 <section id="nachrichten" tabindex="-1">
     <h2>Noch einmal schreiben?</h2>
     <p>Wie war der Abend, nachdem du die letzte Nachricht abgeschickt hattest? Wenn du danach stundenlang aufs Handy geschaut hast, ist das ein guter Grund, den nächsten Entwurf erst mal liegen zu lassen.</p>
-    <p>Vielleicht steht im Chat schon alles, was dir wichtig war. Du kannst es dabei belassen. Hat die Person um Ruhe gebeten oder dich blockiert, lass den Kontakt auch auf anderen Wegen ruhen.</p>
+    <p>Falls jemand um Ruhe gebeten hat, lass den Kontakt ruhen.</p>
+    <?php require __DIR__ . '/../contact.php'; ?>
     <?php
     $messages = [
         'Ich möchte wissen, wo wir stehen' => 'Hey, ich vermisse unsere Treffen. Möchtest du mich noch sehen? Ich würde gern wissen, woran ich bin.',
@@ -32,13 +33,13 @@
     require __DIR__ . '/../messages.php';
     ?>
 </section>
-<section>
+<section id="loslassen" tabindex="-1">
     <h2>Wie verabschiede ich mich allein?</h2>
     <p>„Wenn ich gewusst hätte, dass wir uns an dem Abend zum letzten Mal sehen, hätte ich dir noch gesagt …“</p>
     <p>Wenn du magst, schreib den Satz für dich weiter. Was wirst du vermissen? Worüber bist du noch sauer? Der Brief bleibt bei dir. Auch die Stellen, die du der anderen Person nie so sagen würdest.</p>
     <p>Gerade an den Tagen, an denen ihr euch sonst gesehen habt, kann die Lücke groß sein. Wem könntest du erzählen, wie eure Dienstage waren?</p>
 </section>
-<section>
+<section id="wieder" tabindex="-1">
     <h2>Wochen später kommt ein „Hey“.</h2>
     <p>Du freust dich. Und merkst, wie du schon wieder auf die nächste Nachricht wartest. Wie viel Nähe möchtest du jetzt eigentlich?</p>
     <p>„Ich freu mich, von dir zu hören. Bevor wir uns wieder verabreden, würde ich gern verstehen, warum du damals weg warst.“</p>

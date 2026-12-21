@@ -21,6 +21,7 @@ if (!isset($pages, $page, $title, $links)) {
         <meta property="og:image" content="https://ghostex.fulgens.de/assets/img/ghostex.png">
         <meta property="og:image:alt" content="Zwei einander zugewandte Gesichter aus blauen und terrakottafarbenen Linien">
     <?php endif; ?>
+    <link rel="stylesheet" href="/assets/css/guide.css">
 </head>
 <body id="oben" class="<?= $page === '404' ? 'error' : $page ?>">
     <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -51,17 +52,33 @@ if (!isset($pages, $page, $title, $links)) {
                 <?php else: ?>
                     <p class="intro">Hier findest du die drei Seiten von Ghostex.</p>
                 <?php endif; ?>
-                <?php if ($page === 'betroffene' || $page === 'kontaktabbruch'): ?>
-                    <a class="jump" href="#<?= $page === 'betroffene' ? 'heute' : 'abschied' ?>"><?= $page === 'betroffene' ? 'Was hilft mir heute Abend?' : 'Wie kann ich mich verabschieden?' ?></a>
+                <?php if ($page === 'start'): ?>
+                    <a class="jump" href="#einordnen">Ist das schon Ghosting?</a>
                 <?php endif; ?>
             </div>
             <?php require __DIR__ . '/profiles.php'; ?>
         </div>
         <?php if ($page === 'start' || $page === '404') require __DIR__ . '/paths.php'; ?>
         <?php if (isset($pages[$page])): ?>
-            <div class="reading">
+            <div class="guide">
+            <?php if ($page !== 'start') require __DIR__ . '/guide.php'; ?>
+            <div class="reading" id="lesen" tabindex="-1">
+                <?php if ($page !== 'start'): ?>
+                    <div class="current" hidden>
+                        <span></span>
+                        <a href="#auswahl">Auswahl ändern</a>
+                    </div>
+                <?php endif; ?>
                 <?php require __DIR__ . '/pages/' . $page . '.php'; ?>
+                <?php if ($page !== 'start'): ?>
+                    <nav class="follow" aria-label="Weiterlesen" hidden>
+                        <a data-next></a>
+                        <a href="#lesen">Alles lesen</a>
+                        <a href="#auswahl">Zur Auswahl</a>
+                    </nav>
+                <?php endif; ?>
                 <?php require __DIR__ . '/notes.php'; ?>
+            </div>
             </div>
             <?php if ($page !== 'start') require __DIR__ . '/paths.php'; ?>
         <?php endif; ?>
@@ -76,6 +93,9 @@ if (!isset($pages, $page, $title, $links)) {
         <?php endif; ?>
     </footer>
     <script src="/assets/menu.js" defer></script>
-    <script src="/assets/copy.js" defer></script>
+    <script src="/assets/copy.js?v=2" defer></script>
+    <?php if (isset($pages[$page]) && $page !== 'start'): ?>
+        <script src="/assets/guide.js" defer></script>
+    <?php endif; ?>
 </body>
 </html>

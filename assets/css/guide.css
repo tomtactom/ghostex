@@ -1,0 +1,80 @@
+body:not(.start) .guide { max-width: 70rem; margin-inline: auto }
+.topics, #lesen { scroll-margin-top: 1.25rem }
+.topics h2 {
+    font: 400 clamp(1.55rem,2.1vw,2rem)/1.15 Fraunces, serif;
+    letter-spacing: -.03em;
+    margin: 0 0 1.1rem;
+    text-wrap: balance;
+}
+.topics a, .current, .follow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+.topics a {
+    border-top: var(--rule);
+    min-height: 3.5rem;
+    padding: .8rem .35rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.topics a::after { content: '↗'; color: var(--accent); font-size: 1.25em }
+.topics a:last-child { color: var(--accent); border-bottom: var(--rule) }
+.topics a:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .22em }
+.topics a[aria-current] {
+    background: var(--accent);
+    padding-inline: .85rem;
+    color: var(--paper);
+}
+.topics a[aria-current]::after { color: inherit; content: '→' }
+.current, .follow {
+    color: var(--accent);
+    flex-wrap: wrap;
+    font-size: 1rem;
+    gap: .2rem 1rem;
+    padding-block: .5rem;
+    border-top: 2px solid;
+}
+.current { margin-bottom: 1.6rem; border-bottom: var(--rule) }
+.current span { font-weight: 600 }
+.current a, .follow a, .messages button { padding-block: .65rem; min-height: 44px }
+.follow { margin-bottom: 2rem }
+.follow [data-next] { width: 100%; font: 1.4rem/1.3 Fraunces,serif }
+.guide [hidden] { display: none }
+.current:not([hidden]) ~ section::before { display: none }
+.current:not([hidden]) ~ section { margin-block: 0 2.2rem }
+.topics + .reading section:first-of-type { margin-top: 0 }
+.guide [tabindex="-1"]:focus { outline: none }
+.guide [tabindex="-1"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px }
+.messages .edit { text-decoration: underline; text-underline-offset: .2em }
+.messages textarea { border: 1px solid var(--accent); color: var(--ink); background: #fffef9; resize: vertical; line-height: 1.55 }
+.messages small { display: block; margin-block: .4rem; line-height: 1.4 }
+@media screen and (min-width: 58rem) {
+    body:not(.start) .opening { grid-template-columns: 1fr 30%; max-width: 70rem; margin: auto }
+    body:not(.start) .intro { max-width: 49ch }
+    .guide:has(.topics) {
+        display: grid;
+        grid-template-columns: minmax(15rem, 29%) minmax(0,1fr);
+        gap: clamp(5rem,9vw,8rem);
+        border-top: var(--rule);
+        padding-top: 2.35rem;
+        align-items: start;
+    }
+    .topics { position: sticky; top: 1.25rem }
+    .topics + .reading { width: 100% }
+}
+@media screen and (max-width: 57.99rem) {
+    .topics { margin: 1.6rem auto 3rem; max-width: 65ch }
+    body:not(.start) .opening { padding-block: 1.3rem }
+    body:not(.start) .profiles { max-width: 8rem; justify-self: center }
+    .topics a::after { content: '↓' }
+}
+@media screen and (max-height: 36rem) { .topics { position: static } }
+@media print {
+    .topics, .current, .follow, .edit { display: none }
+}
+.contact { margin-block: 1.6rem }
+.contact summary { color: var(--ink); font: inherit; letter-spacing: normal }
+.contact details[open] { background: color-mix(in srgb, var(--accent) 6%, transparent); padding-inline: .8rem }
+.messages button:disabled { opacity: .6; cursor: default }

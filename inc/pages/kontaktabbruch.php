@@ -1,14 +1,16 @@
 <?php if (!isset($links[$page])) { http_response_code(404); exit; } ?>
-<section>
-    <h2>Wann war für dich Schluss?</h2>
+<section id="perspektive" tabindex="-1">
+    <h2>Was kam bei der anderen Person an?</h2>
     <p>Für dich war die Freundschaft vielleicht schon seit Wochen vorbei. Wann hätte die andere Person das merken können? Woran erinnerst du dich, wenn du an euer letztes Treffen denkst?</p>
     <p>Wenn das ein „Bis Dienstag“ war, hat sie sich den Nachmittag womöglich freigehalten. Und als du auch auf „Alles okay bei dir?“ nicht reagiert hast, hat sie sich vielleicht ernsthaft Sorgen gemacht.</p>
     <p>Wie es für sie war, weißt du erst, wenn sie es dir erzählt. Falls sie das möchte.</p>
-    <details>
-        <summary>Ich habe mich zurückgezogen, um mich zu schützen</summary>
-        <p>Wenn dich jemand bedrängt, bedroht oder deine Grenzen wiederholt übergeht, hat deine Sicherheit Vorrang. Du kannst den Kontakt beendet lassen und die Person blockieren. Auch eine letzte Nachricht kann den Kontakt wieder öffnen.</p>
-        <p>Bei wiederholter Belästigung findest du <a href="https://www.polizei-beratung.de/fileadmin/Medien/045-IB-Stalking.pdf">Hinweise und Anlaufstellen zum Thema Stalking (PDF)</a>.</p>
-    </details>
+    <p>Hast du dich zurückgezogen, weil du dich unsicher fühlst? <a href="#schutz">Hier geht es um deinen Schutz.</a></p>
+</section>
+<section id="verantwortung" tabindex="-1">
+    <h2>„Das ist mir inzwischen so peinlich.“</h2>
+    <p>Du tippst „Sorry, bei mir war so viel los“. Stimmt ja auch. Was fehlt, ist der Teil, der mit euch beiden zu tun hat.</p>
+    <p>„Du hast mich zweimal gefragt, ob wir uns noch sehen. Ich wusste schon, dass ich das nicht mehr möchte. Ich hab mich vor dem Gespräch gedrückt und dich warten lassen. Das tut mir leid.“</p>
+    <p>Was davon trifft auf dich zu? Wenn du selbst noch unsicher bist, sag genau das. Und wenn du um Entschuldigung bittest, gib der anderen Person Zeit. Auch ein „Ich bin immer noch sauer“ kann die Antwort sein.</p>
 </section>
 <section id="abschied" tabindex="-1">
     <h2>Ich würde mich gern persönlich verabschieden.</h2>
@@ -19,9 +21,16 @@
         <p>„Es tut mir leid, dass ich dir so lange nicht geantwortet habe. Ich möchte die Freundschaft beenden. Mir liegt viel daran, mich persönlich von dir zu verabschieden. Wollen wir eine Runde spazieren gehen? Ich würde auch gern hören, wie die letzten Wochen für dich waren.“</p>
         <p>Vielleicht wäre der anderen Person ein Telefonat lieber. Wenn sie ablehnt oder keine Antwort kommt, bleibt es bei der Einladung. Ein unangekündigter Besuch nimmt ihr diese Wahl.</p>
     </details>
+    <?php
+    $messages = [
+        'Wir möchten uns schriftlich verabschieden' => 'Es tut mir leid, dass ich dich so lange im Ungewissen gelassen habe. Ich möchte unsere Freundschaft beenden. Unsere gemeinsame Zeit war mir wichtig. Mach’s gut.',
+    ];
+    require __DIR__ . '/../messages.php';
+    ?>
 </section>
-<section>
+<section id="gespraech" tabindex="-1">
     <h2>Und dann steht ihr voreinander.</h2>
+    <p>Ihr habt euch beide für ein Abschiedsgespräch entschieden.</p>
     <p>Ihr redet fünf Minuten über die Baustelle vor dem Café. Irgendwann fällt dir auf, dass du schon wieder darauf wartest, dass die andere Person anfängt.</p>
     <p>„Ich weiß gerade nicht, wie ich anfangen kann. Du hast mich gefragt, ob alles okay ist, und ich hab dich einfach hängen lassen. Das tut mir leid.“</p>
     <p>Wie geht es weiter, wenn die Antwort wehtut?</p>
@@ -45,18 +54,18 @@
         <p>Es kann sein, dass die andere Person dann gehen möchte. Sie entscheidet, wie viel sie noch hören will und ob sie deine Entschuldigung annimmt.</p>
     </details>
 </section>
-<section>
+<section id="gehen" tabindex="-1">
     <h2>Was möchtest du beim Gehen noch sagen?</h2>
     <p>Woran denkst du gern zurück? Wenn dir etwas einfällt, erzähl es so, wie du es in Erinnerung hast.</p>
     <p>„Weißt du noch, als ich hier neu war? Die ersten Wochen kannte ich kaum jemanden. Ich hab mich immer so auf die Dienstage mit dir gefreut. Danke, dass du mich damals einfach mitgenommen hast.“</p>
     <p>Und wenn ihr am Ende verabredet, dass du am Freitag noch die Bücher vorbeibringst, bring sie am Freitag vorbei.</p>
 </section>
 <section id="nachrichten" tabindex="-1">
-    <h2>Wenn es bei euch anders ist</h2>
-    <p>Vielleicht fehlt dir die Freundschaft. Oder ihr möchtet beide lieber schreiben. Hier findest du ein paar Anfänge für unterschiedliche Situationen.</p>
+    <h2>Ich möchte mich wieder melden.</h2>
+    <p>Falls jemand um Ruhe gebeten hat, lass den Kontakt ruhen.</p>
+    <?php require __DIR__ . '/../contact.php'; ?>
     <?php
     $messages = [
-        'Wir möchten uns schriftlich verabschieden' => 'Es tut mir leid, dass ich dich so lange im Ungewissen gelassen habe. Ich möchte unsere Freundschaft beenden. Unsere gemeinsame Zeit war mir wichtig. Mach’s gut.',
         'Ich möchte mich nach langer Zeit entschuldigen' => 'Ich hab damals einfach aufgehört, dir zu antworten. Dass ich dich damit so hängen gelassen habe, tut mir leid. Ich erwarte keine Antwort.',
         'Ich möchte wieder Kontakt' => 'Hey, mir fehlen unsere Gespräche. Es tut mir leid, dass ich mich damals einfach nicht mehr gemeldet habe. Wärst du offen dafür, mal zu telefonieren?',
         'Mir ist gerade alles zu viel' => 'Ich hab mich zurückgezogen, weil mir gerade alles zu viel ist. Tut mir leid, dass ich dir das erst jetzt sage. Im Moment schaffe ich keine Treffen. Ich weiß noch nicht, wann sich das ändert.',
@@ -65,4 +74,10 @@
     ];
     require __DIR__ . '/../messages.php';
     ?>
+</section>
+<section id="schutz" tabindex="-1">
+    <h2>Ich brauche Abstand, um mich zu schützen.</h2>
+    <p>Wenn dich jemand bedrängt, bedroht oder deine Grenzen wiederholt übergeht, hat deine Sicherheit Vorrang. Du kannst den Kontakt beendet lassen und die Person blockieren. Auch eine letzte Nachricht kann den Kontakt wieder öffnen.</p>
+    <p>Bei wiederholter Belästigung findest du <a href="https://www.polizei-beratung.de/fileadmin/Medien/045-IB-Stalking.pdf">Hinweise und Anlaufstellen zum Thema Stalking (PDF)</a>.</p>
+    <p>Wem vertraust du? Wenn du möchtest, bitte jemanden, bei dir zu bleiben, während du entscheidest, wie du mit weiteren Nachrichten umgehst.</p>
 </section>

@@ -4,12 +4,44 @@ for (const button of document.querySelectorAll('.copy')) {
     const container = button.parentElement;
     const status = container.querySelector('[role="status"]');
     const quote = container.querySelector('blockquote');
-    const text = path ? new URL(path, location.origin).href : quote.textContent.trim();
+    let editor;
+    if (quote) {
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.className = 'edit';
+        edit.textContent = 'Text anpassen';
+        const hint = document.createElement('small');
+        hint.textContent = 'Dein Entwurf bleibt in diesem Tab. Beim Neuladen geht er verloren.';
+        editor = document.createElement('textarea');
+        editor.autocomplete = 'off';
+        editor.rows = 7;
+        editor.spellcheck = false;
+        editor.setAttribute('aria-label', 'Entwurf · ' + container.querySelector('summary').textContent);
+        editor.hidden = hint.hidden = true;
+        quote.after(editor, hint, edit);
+        edit.addEventListener('click', () => {
+            const opening = editor.hidden;
+            status.textContent = '';
+            editor.value = opening ? quote.textContent.trim() : '';
+            editor.hidden = hint.hidden = !opening;
+            quote.hidden = opening;
+            edit.textContent = opening ? 'Entwurf verwerfen' : 'Text anpassen';
+            button.textContent = opening ? 'Entwurf kopieren' : 'Text kopieren';
+            button.disabled = false;
+            if (opening) editor.focus();
+        });
+        editor.addEventListener('input', () => {
+            status.textContent = '';
+            button.disabled = !editor.value.trim();
+        });
+    }
     if (path) container.hidden = false;
     button.hidden = false;
 
     button.addEventListener('click', async () => {
         status.textContent = '';
+        const text = path ? new URL(path, location.origin).href :
+            (editor.hidden ? quote.textContent.trim() : editor.value);
         try {
             await navigator.clipboard.writeText(text);
             status.textContent = path ? 'Link kopiert.' : 'Text kopiert.';
