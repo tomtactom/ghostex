@@ -9,6 +9,7 @@ if (!isset($pages, $page, $title, $links)) {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Wenn der Kontakt abbricht und Fragen offenbleiben. Zwei Perspektiven auf Ghosting in Freundschaft und Dating, mit Worten für eine Nachricht oder einen Abschied.">
     <title><?= htmlspecialchars($title) ?> · Ghostex</title>
     <link rel="icon" href="/assets/img/zeichen.svg">
     <link rel="stylesheet" href="/assets/css/style.css">
@@ -21,7 +22,8 @@ if (!isset($pages, $page, $title, $links)) {
         <meta property="og:image:alt" content="Zwei einander zugewandte Gesichter aus blauen und terrakottafarbenen Linien">
     <?php endif; ?>
 </head>
-<body class="<?= $page === '404' ? 'error' : $page ?>">
+<body id="oben" class="<?= $page === '404' ? 'error' : $page ?>">
+    <a class="skip" href="#inhalt">Zum Inhalt</a>
     <header>
         <a class="brand" href="/" aria-label="Ghostex – Startseite">
             <img src="/assets/img/zeichen.svg" alt="" width="40" height="36">ghostex
@@ -35,29 +37,45 @@ if (!isset($pages, $page, $title, $links)) {
             </nav>
         </details>
     </header>
-    <main>
+    <main id="inhalt">
         <div class="opening">
             <div>
-                <p><?= $page === 'start' ? $title : 'Ghosting' ?></p>
+                <p class="eyebrow"><?= $page === 'start' ? 'Freundschaft &amp; Dating' : 'Ghosting' ?></p>
                 <h1><?= $page === 'start' ? 'Ghosting' : $title ?></h1>
+                <?php if ($page === 'start'): ?>
+                    <p class="intro">Eine Nachricht bleibt unbeantwortet. Dann noch eine. Was passiert auf beiden Seiten, wenn der Kontakt abbricht?</p>
+                <?php elseif ($page === 'betroffene'): ?>
+                    <p class="intro">Du vermisst jemanden und weißt nicht, woran du bist. Wie gehst du mit dem Warten um?</p>
+                <?php elseif ($page === 'kontaktabbruch'): ?>
+                    <p class="intro">Vielleicht weißt du längst, was du willst. Nur der erste Satz fehlt dir noch.</p>
+                <?php else: ?>
+                    <p class="intro">Hier findest du die drei Seiten von Ghostex.</p>
+                <?php endif; ?>
+                <?php if ($page === 'betroffene' || $page === 'kontaktabbruch'): ?>
+                    <a class="jump" href="#nachrichten">Was könnte ich schreiben?</a>
+                <?php endif; ?>
             </div>
             <?php require __DIR__ . '/profiles.php'; ?>
         </div>
-        <nav class="paths" aria-label="Weitere Ansichten">
-            <?php foreach ($pages as $key => $label): ?>
-                <?php if ($key === $page) continue; ?>
-                <a class="to-<?= $key ?>" href="<?= $links[$key] ?>">
-                    <span><?= $label ?></span>
-                    <svg viewBox="0 0 32 36" aria-hidden="true">
-                        <path d="M4 18H28M17 7L28 18L17 29" fill="none" stroke="currentColor" stroke-width="2"/>
-                    </svg>
-                </a>
-            <?php endforeach; ?>
-        </nav>
+        <?php if ($page === 'start' || $page === '404') require __DIR__ . '/paths.php'; ?>
         <?php if (isset($pages[$page])): ?>
-            <div class="reading"><?php require __DIR__ . '/pages/' . $page . '.php'; ?></div>
+            <div class="reading">
+                <?php require __DIR__ . '/pages/' . $page . '.php'; ?>
+                <?php require __DIR__ . '/notes.php'; ?>
+            </div>
+            <?php if ($page !== 'start') require __DIR__ . '/paths.php'; ?>
         <?php endif; ?>
     </main>
+    <footer>
+        <a href="#oben">Nach oben</a>
+        <?php if (isset($links[$page])): ?>
+            <div class="share" hidden>
+                <button type="button" class="copy" data-path="<?= $links[$page] ?>">Seitenlink kopieren</button>
+                <span role="status"></span>
+            </div>
+        <?php endif; ?>
+    </footer>
     <script src="/assets/menu.js" defer></script>
+    <script src="/assets/copy.js" defer></script>
 </body>
 </html>

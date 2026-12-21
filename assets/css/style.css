@@ -82,7 +82,7 @@ header nav :is(a:hover, [aria-current]) {
     align-items: center;
     padding-block: clamp(1.5rem, 3vw, 3rem);
 }
-.opening p {
+.eyebrow {
     margin: 0 0 .65rem;
     font: clamp(.72rem, 1.2vw, .9rem) "DM Mono", monospace;
     letter-spacing: .13em;
@@ -129,17 +129,100 @@ h1 {
 .paths .to-start::before { width: .63em; height: .63em; border: .09em solid; border-radius: 50% }
 .paths svg { width: 100% }
 .paths a:is(:hover, :focus-visible) span { text-decoration: underline .045em; text-underline-offset: .15em }
-.reading { max-width: 64ch; margin-inline: auto; font-size: 1.125rem }
-.reading details { border-block: var(--rule); padding-block: .5rem }
-.reading summary { justify-content: space-between }
-@media (min-width: 72rem) {
-    .reading details { margin-right: -12rem; padding-right: 1rem }
+:root { --accent: var(--blue) }
+.kontaktabbruch { --accent: #a63d22 }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+button:focus-visible, .jump:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.skip:not(:focus) { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden }
+.intro { font-size: clamp(1.05rem, 1.7vw, 1.35rem); max-width: 37ch; margin: 1.1em 0 0; text-wrap: pretty }
+.jump, .copy, footer a, .reading a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    text-decoration-thickness: .075em;
+    color: var(--accent);
+}
+.copy, .jump, footer a { display: inline-block; padding-block: .7rem; font-size: 1rem }
+[hidden] { display: none }
+.reading {
+    max-width: 63ch;
+    margin: 0 auto clamp(2rem, 6vw, 5rem);
+    font-size: clamp(1.05rem, 1.55vw, 1.19rem);
+    line-height: 1.68;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+.reading section {
+    position: relative;
+    margin-block: clamp(2.6rem, 6vw, 5rem);
+    scroll-margin-top: 1rem;
+    counter-increment: chapter;
+}
+.reading section::before {
+    content: counter(chapter, decimal-leading-zero);
+    white-space: nowrap;
+    color: var(--accent);
+    font: .9rem "DM Mono", monospace;
+    display: block;
+    margin-bottom: .7rem;
+}
+.reading h2 {
+    margin: 0 0 .6em;
+    font: 400 clamp(1.85rem, 3.5vw, 2.85rem)/1.13 Fraunces, serif;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+    hyphens: manual;
+}
+.reading p { margin: .9em 0; text-wrap: pretty }
+.reading strong { color: var(--accent) }
+.reading details { border-block: var(--rule) }
+.reading details + details { border-top: 0 }
+.reading summary {
+    justify-content: space-between;
+    font: 400 1.17em/1.3 Fraunces, serif;
+    letter-spacing: -.02em;
+    padding: .8em 0;
+    color: var(--accent);
+    hyphens: manual;
+}
+.reading summary::after {
+    height: 1em;
+    width: 1em;
+    flex-shrink: 0;
+    border: 0;
+    background: linear-gradient(currentColor,currentColor) center / 85% 2px no-repeat,
+                linear-gradient(currentColor,currentColor) center / 2px 85% no-repeat;
+}
+.reading details[open] summary::after { transform: none; background-size: 85% 2px, 0 0 }
+.reading details[open] { padding-bottom: .6em }
+.reading details p:first-of-type { margin-top: 0 }
+.voices { margin: 2rem auto; font: 400 clamp(1.45rem, 2.45vw, 2rem)/1.28 Fraunces, serif; letter-spacing: -.025em }
+.reading .voices a { display: block; max-width: 26ch; color: var(--blue); text-decoration: none }
+.voices span { display: block; font: 1rem/1.5 "DM Sans", sans-serif; letter-spacing: normal; margin-top: .75rem; text-decoration: underline; text-underline-offset: .2em }
+.voices a + a { color: var(--clay); margin: 1.3em 0 0 auto; text-align: right }
+blockquote { border-left: 2px solid var(--accent); margin: .1em 0; padding-left: 1em; user-select: all }
+.messages button { margin-left: 1.3rem }
+[role="status"] { font-size: .95rem }
+textarea { width: 100%; padding: .5em; display: block; font: inherit; font-size: 1rem }
+.references ul { margin: 1em 0; padding: 0; list-style: none }
+.references li { margin: .7em 0 }
+.references small { display: block }
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; margin-top: 1.25rem }
+.share { text-align: right }
+.share span { display: block }
+@media (min-width: 64rem) {
+    .reading section::before { position: absolute; right: calc(100% + 2rem); top: .65rem }
+    .start .voices { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-inline: -5rem }
+    .voices a + a { margin-top: 1.3em }
 }
 @media (max-width: 46rem) {
-    .opening { grid-template-columns: 100%; justify-items: center; text-align: center; gap: 1.3rem; padding-block: 2rem }
+    .opening { grid-template-columns: 100%; justify-items: center; text-align: center }
     .start h1 { font-size: min(19vw, 6rem) }
     h1 { font-size: clamp(2rem, 10vw, 3.2rem) }
-    .profiles { max-width: 24rem; stroke-width: 1.65px }
+    .intro { margin-inline: auto; text-wrap: balance }
+    .opening { gap: 1rem; padding-block: 1.8rem }
+    body:not(.start) .opening { border-bottom: var(--rule) }
+    body:not(.start) .profiles { max-width: 13rem; stroke-width: 1.1px }
+    .profiles { max-width: 19rem; stroke-width: 1.65px }
     .paths a { gap: .55em; min-height: 3.75em; padding-inline: 0 }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -152,9 +235,15 @@ h1 {
 }
 @media print {
     :root { background: white; color: black }
-    header details, .paths { display: none }
+    header details, .paths, footer, .jump, .copy, [role="status"], .reading summary::after { display: none }
     .opening { grid-template-columns: 65% 35%; text-align: left; gap: 0 }
     .reading { max-width: none; font-size: 11pt }
-    .reading details { margin: 0 }
+    .voices span { display: none }
+    .reading details { margin: 0; break-inside: avoid }
+    .reading section { margin-block: 1rem }
+    .reading h2 { font-size: 18pt; break-after: avoid }
+    .profiles { max-width: 12rem }
+    .reading section::before { position: static }
+    .reading a[href^="https://doi.org/"]::after { content: " (" attr(href) ")"; font-size: .85em }
     .reading details::details-content { content-visibility: visible }
 }
