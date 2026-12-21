@@ -1,42 +1,68 @@
 <?php if (!isset($links[$page])) { http_response_code(404); exit; } ?>
 <section>
-    <h2>„Jetzt ist es schon so lange her.“</h2>
-    <p>An dem Abend hattest du keine Kraft mehr für eine Antwort. Plötzlich war eine Woche vorbei. Inzwischen fühlt sich selbst ein „Hey“ seltsam an. Vielleicht hast du schon dreimal angefangen zu schreiben und alles wieder gelöscht.</p>
-    <p>Manchmal gibt es auch einen klaren Grund für den Abstand. Ein Streit hat dich verletzt. Die Treffen kosten dich zunehmend Kraft. Oder dein Wunsch nach Nähe hat sich verändert.</p>
+    <h2>Wann war für dich Schluss?</h2>
+    <p>Für dich war die Freundschaft vielleicht schon seit Wochen vorbei. Wann hätte die andere Person das merken können? Woran erinnerst du dich, wenn du an euer letztes Treffen denkst?</p>
+    <p>Wenn das ein „Bis Dienstag“ war, hat sie sich den Nachmittag womöglich freigehalten. Und als du auch auf „Alles okay bei dir?“ nicht reagiert hast, hat sie sich vielleicht ernsthaft Sorgen gemacht.</p>
+    <p>Wie es für sie war, weißt du erst, wenn sie es dir erzählt. Falls sie das möchte.</p>
     <details>
         <summary>Ich habe mich zurückgezogen, um mich zu schützen</summary>
         <p>Wenn dich jemand bedrängt, bedroht oder deine Grenzen wiederholt übergeht, hat deine Sicherheit Vorrang. Du kannst den Kontakt beendet lassen und die Person blockieren. Auch eine letzte Nachricht kann den Kontakt wieder öffnen.</p>
         <p>Bei wiederholter Belästigung findest du <a href="https://www.polizei-beratung.de/fileadmin/Medien/045-IB-Stalking.pdf">Hinweise und Anlaufstellen zum Thema Stalking (PDF)</a>.</p>
     </details>
 </section>
-<section>
-    <h2>Wie fühlt sich die Stille auf der anderen Seite an?</h2>
-    <p>Vielleicht wolltest du jemanden schonen. Auf der anderen Seite kann dieselbe Stille ganz andere Fragen auslösen. „Ist dir etwas passiert? Habe ich dich verletzt? Sehen wir uns noch?“</p>
-    <p>Du kannst an deinem Wunsch nach Abstand festhalten und bedauern, dass du die andere Person im Ungewissen gelassen hast. Eine Entschuldigung für dein Schweigen ist kein Versprechen, den Kontakt wieder aufzunehmen.</p>
+<section id="abschied" tabindex="-1">
+    <h2>Ich würde mich gern persönlich verabschieden.</h2>
+    <p>Ein „Können wir uns mal treffen?“ kann nach einem Neuanfang klingen. Wenn deine Entscheidung feststeht, sag schon bei der Einladung, worum es dir geht.</p>
+    <p>Hat die Person dich um Abstand gebeten oder blockiert? Dann lass es dabei. Auch wenn du dich gern noch entschuldigen würdest.</p>
     <details>
-        <summary>Wie kann ich Verantwortung übernehmen?</summary>
-        <p>Du könntest damit anfangen, was du selbst getan hast. „Ich habe auf deine Nachrichten nicht mehr geantwortet.“ Dann ist Platz für das, was dir leidtut, und für das, was du heute möchtest.</p>
-        <p>Vielleicht weißt du noch gar nicht, wie es der Person damit ging. Wenn du offen für ihre Antwort bist, kannst du fragen und zuhören. Sie entscheidet selbst, ob sie darüber sprechen möchte und ob sie dir verzeiht.</p>
+        <summary>Wie frage ich nach einem Treffen?</summary>
+        <p>„Es tut mir leid, dass ich dir so lange nicht geantwortet habe. Ich möchte die Freundschaft beenden. Mir liegt viel daran, mich persönlich von dir zu verabschieden. Wollen wir eine Runde spazieren gehen? Ich würde auch gern hören, wie die letzten Wochen für dich waren.“</p>
+        <p>Vielleicht wäre der anderen Person ein Telefonat lieber. Wenn sie ablehnt oder keine Antwort kommt, bleibt es bei der Einladung. Ein unangekündigter Besuch nimmt ihr diese Wahl.</p>
     </details>
 </section>
+<section>
+    <h2>Und dann steht ihr voreinander.</h2>
+    <p>Ihr redet fünf Minuten über die Baustelle vor dem Café. Irgendwann fällt dir auf, dass du schon wieder darauf wartest, dass die andere Person anfängt.</p>
+    <p>„Ich weiß gerade nicht, wie ich anfangen kann. Du hast mich gefragt, ob alles okay ist, und ich hab dich einfach hängen lassen. Das tut mir leid.“</p>
+    <p>Wie geht es weiter, wenn die Antwort wehtut?</p>
+    <details>
+        <summary>„Ich hab mir echt Sorgen um dich gemacht.“</summary>
+        <p>Vielleicht liegt dir schon ein „Ich hatte so viel um die Ohren“ auf der Zunge. Lass die andere Person erst erzählen. „Wann hast du angefangen, dir Sorgen zu machen?“ Frag nur, wenn du die Antwort auch hören möchtest.</p>
+    </details>
+    <details>
+        <summary>„Warum hast du denn nichts gesagt?“</summary>
+        <p>Was hat dich damals abgehalten? Falls es Angst war, könnte das so klingen.</p>
+        <p>„Ich hatte Angst, dass du weinst und ich dann doch wieder ein Treffen ausmache. Also hab ich das Gespräch immer weiter aufgeschoben. Damit hab ich dich wochenlang im Ungewissen gelassen.“</p>
+    </details>
+    <details>
+        <summary>Die andere Person weint.</summary>
+        <p>Ihr könnt einen Moment schweigen. „Magst du dich kurz mit mir hier hinsetzen?“ Wenn dir gerade selbst die Worte fehlen, kannst du auch das sagen.</p>
+        <p>Ein „Wir können uns ja trotzdem ab und zu sehen“ weckt Hoffnungen. Passt das wirklich zu dem, was du willst?</p>
+    </details>
+    <details>
+        <summary>„Können wir es noch mal versuchen?“</summary>
+        <p>„Ich verstehe, dass du dir das wünschst. Für mich ist die Freundschaft vorbei. Mir fällt es auch schwer, das gerade so zu sagen.“</p>
+        <p>Es kann sein, dass die andere Person dann gehen möchte. Sie entscheidet, wie viel sie noch hören will und ob sie deine Entschuldigung annimmt.</p>
+    </details>
+</section>
+<section>
+    <h2>Was möchtest du beim Gehen noch sagen?</h2>
+    <p>Woran denkst du gern zurück? Wenn dir etwas einfällt, erzähl es so, wie du es in Erinnerung hast.</p>
+    <p>„Weißt du noch, als ich hier neu war? Die ersten Wochen kannte ich kaum jemanden. Ich hab mich immer so auf die Dienstage mit dir gefreut. Danke, dass du mich damals einfach mitgenommen hast.“</p>
+    <p>Und wenn ihr am Ende verabredet, dass du am Freitag noch die Bücher vorbeibringst, bring sie am Freitag vorbei.</p>
+</section>
 <section id="nachrichten" tabindex="-1">
-    <h2>Was möchte ich jetzt sagen?</h2>
-    <p>Du kannst die Beispiele kopieren und in deinem Chat umformulieren. Vielleicht passt nur ein einziger Satz zu dir. Wenn du einen Zeitpunkt für eine Antwort nennst, überlege, ob du ihn einhalten kannst.</p>
-    <p>Hat die Person um Ruhe gebeten oder dich blockiert? Dann kann Verantwortung auch heißen, diesen Abstand zu achten.</p>
+    <h2>Wenn es bei euch anders ist</h2>
+    <p>Vielleicht fehlt dir die Freundschaft. Oder ihr möchtet beide lieber schreiben. Hier findest du ein paar Anfänge für unterschiedliche Situationen.</p>
     <?php
     $messages = [
-        'Ich möchte mich nach langer Zeit entschuldigen' => 'Ich habe mich damals einfach nicht mehr gemeldet und dich damit im Ungewissen gelassen. Das tut mir leid. Ich wollte dir das noch sagen. Ich erwarte keine Antwort.',
-        'Ich möchte wieder Kontakt' => 'Hey, ich hab in letzter Zeit oft an dich gedacht. Es tut mir leid, dass ich deine Nachrichten unbeantwortet gelassen habe. Ich vermisse unsere Gespräche. Hättest du Lust, mal zu telefonieren?',
-        'Mir ist gerade alles zu viel' => 'Ich habe gerade wenig Kraft und habe mich deshalb zurückgezogen. Es tut mir leid, dass ich dir das erst jetzt sage. Im Moment schaffe ich keine Treffen. Ich weiß noch nicht, wann sich das ändert.',
-        'Ich wünsche mir weniger Kontakt' => 'Ich verbringe gern Zeit mit dir. Jede Woche ein Treffen ist mir im Moment zu viel. Es tut mir leid, dass ich mich deswegen einfach nicht mehr gemeldet habe. Wie wäre es, wenn wir uns ab und zu spontan verabreden?',
-        'Ich bin noch unsicher' => 'Ich weiß gerade nicht, wie es mit uns weitergeht. Es tut mir leid, dass ich das so lange offengelassen habe. Ich brauche noch ein paar Tage zum Nachdenken. Am Sonntag melde ich mich bei dir, auch wenn ich dann noch unsicher bin.',
-        'Ich möchte den Kontakt beenden' => 'Es tut mir leid, dass ich dir nicht mehr geantwortet habe. Ich möchte unseren Kontakt beenden. Mir war wichtig, dir das noch selbst zu sagen. Ich wünsche dir alles Gute.',
+        'Wir möchten uns schriftlich verabschieden' => 'Es tut mir leid, dass ich dich so lange im Ungewissen gelassen habe. Ich möchte unsere Freundschaft beenden. Unsere gemeinsame Zeit war mir wichtig. Mach’s gut.',
+        'Ich möchte mich nach langer Zeit entschuldigen' => 'Ich hab damals einfach aufgehört, dir zu antworten. Dass ich dich damit so hängen gelassen habe, tut mir leid. Ich erwarte keine Antwort.',
+        'Ich möchte wieder Kontakt' => 'Hey, mir fehlen unsere Gespräche. Es tut mir leid, dass ich mich damals einfach nicht mehr gemeldet habe. Wärst du offen dafür, mal zu telefonieren?',
+        'Mir ist gerade alles zu viel' => 'Ich hab mich zurückgezogen, weil mir gerade alles zu viel ist. Tut mir leid, dass ich dir das erst jetzt sage. Im Moment schaffe ich keine Treffen. Ich weiß noch nicht, wann sich das ändert.',
+        'Ich wünsche mir weniger Kontakt' => 'Ich sehe dich gern. Jede Woche ist mir inzwischen zu viel. Es tut mir leid, dass ich deine Frage einfach offengelassen habe. Wie wär’s, wenn wir uns ab und zu spontan verabreden?',
+        'Ich bin noch unsicher' => 'Ich weiß gerade selbst nicht, wie es mit uns weitergeht. Tut mir leid, dass ich mich so lange nicht gemeldet habe. Ich würde gern noch ein paar Tage nachdenken. Am Sonntag rufe ich dich an, auch wenn ich dann noch unsicher bin.',
     ];
     require __DIR__ . '/../messages.php';
     ?>
-</section>
-<section>
-    <h2>Nach dem Abschicken</h2>
-    <p>Die andere Person kann erleichtert sein, wütend werden oder schweigen. Vielleicht braucht sie Zeit. Wenn sie dir erzählt, wie es für sie war, kannst du erst einmal zuhören. Manchmal ist „Ich wusste gar nicht, dass du so lange auf mich gewartet hast“ schon ein Anfang.</p>
-    <p>Und wenn du angekündigt hast, dich am Sonntag zu melden? Ein Eintrag im Kalender kann dir helfen, genau das zu tun.</p>
 </section>

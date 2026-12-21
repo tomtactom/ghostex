@@ -1,36 +1,46 @@
 <?php if (!isset($links[$page])) { http_response_code(404); exit; } ?>
 <section>
-    <h2>„Habe ich etwas übersehen?“</h2>
-    <p>Du liest die letzten Nachrichten noch einmal. War da schon etwas anders? Vielleicht war das letzte Treffen sogar besonders schön. Gerade dann kann es schwer sein, die Stille danach zu verstehen.</p>
-    <p>Mit der Person fehlt dir vielleicht auch ein Stück Alltag. Der Anruf auf dem Heimweg. Das Foto, das du sonst sofort weitergeschickt hättest. Dass du darum trauerst, ist auch dann verständlich, wenn ihr euch nie verabschiedet habt.</p>
+    <h2>„War beim letzten Mal irgendwas?“</h2>
+    <p>Ihr habt euch an der Tür noch ewig festgequatscht. Jetzt liest du eure letzten Nachrichten durch und suchst die Stelle, an der sich etwas verändert hat.</p>
+    <p>Wenn du dabei irgendwann bei „Ich war wohl zu anstrengend“ landest, lohnt sich ein Blick auf das, was du tatsächlich weißt. Du hast gefragt, ob ihr euch wiederseht. Eine Antwort steht aus. Was die andere Person über dich denkt, geht daraus nicht hervor.</p>
+    <p>Und es tut weh, dass ausgerechnet der Mensch, mit dem du sonst über so was reden würdest, gerade fehlt.</p>
+</section>
+<section id="heute" tabindex="-1">
+    <h2>Ich schau schon wieder nach.</h2>
+    <p>Du legst das Handy weg. Zwei Minuten später hast du den Chat wieder offen. Was hoffst du da gerade zu lesen?</p>
+    <p>Da steht „zuletzt online vor einer Minute“. Und schon geht’s wieder los. „Dann hat sie meine Nachricht doch bestimmt gesehen?“</p>
     <details>
-        <summary>Warum schaue ich immer wieder aufs Handy?</summary>
-        <p>Solange das Ende offen ist, könnte die nächste Nachricht alles verändern. Ein Teil von dir wartet vielleicht noch auf genau diesen Moment. Gleichzeitig können Traurigkeit, Wut oder der Wunsch auftauchen, selbst auf Abstand zu gehen.</p>
-        <p>In zwei Chatstudien klang der Schmerz nach einem stillen Abbruch langsamer ab als nach einer klaren Absage. Wie lange es bei dir dauert, lässt sich daraus nicht ableiten.</p>
+        <summary>Nach dem Nachschauen geht’s mir schlechter</summary>
+        <p>Für heute Abend könntest du den Chat aus deiner Übersicht nehmen und das Handy beim Essen in der Küche lassen. Wenn es dich wieder hinzieht, sag dir kurz, was los ist. „Du fehlst mir gerade.“ Dann schau, wonach dir ist.</p>
+        <p>Manchmal tut Gesellschaft gut. „Hast du nachher Zeit, eine Runde rauszugehen? Ich häng grad ziemlich durch.“</p>
+    </details>
+    <details>
+        <summary>Ich halte mir immer noch den Abend frei</summary>
+        <p>Wenn dich jemand für Dienstag ins Kino einlädt und du Lust hast, sag zu. Falls die Nachricht doch noch kommt, kannst du dann überlegen, wann es dir passt.</p>
     </details>
 </section>
-<section>
-    <h2>Was würde dir heute guttun?</h2>
-    <p>Was fehlt dir in diesem Moment am meisten? Eine Antwort von genau diesem Menschen? Nähe? Oder einfach mal eine Stunde, in der du an etwas anderes denkst?</p>
-    <p><strong>Wenn deine Gedanken kreisen.</strong> „Ich habe seit drei Wochen keine Antwort“ ist das, was du weißt. Vielleicht taucht dazu der Gedanke auf, du wärst zu anstrengend gewesen. Aus dem Schweigen allein lässt sich das nicht schließen.</p>
-    <p><strong>Wenn der Chat dich immer wieder einholt.</strong> Du könntest ihn für einen Abend stummschalten und dir für diese Zeit etwas vornehmen, auf das du dich freust.</p>
-    <p><strong>Wenn du jemanden bei dir haben möchtest.</strong> So könntest du eine vertraute Person fragen. „Mir fehlt gerade jemand. Hast du Zeit für einen Spaziergang? Ich würde einfach gern ein bisschen erzählen.“</p>
-</section>
 <section id="nachrichten" tabindex="-1">
-    <h2>Will ich noch einmal schreiben?</h2>
-    <p>Was möchtest du der Person sagen, auch wenn eine Antwort ausbleibt? Vielleicht hast du schon alles gesagt. Auch dann kannst du für dich entscheiden, wie es weitergeht.</p>
-    <p>Wenn die Person keinen Kontakt mehr möchte oder dich blockiert hat, respektiere diese Grenze. Ein Brief, der bei dir bleibt, kann Platz für das Ungesagte geben.</p>
+    <h2>Noch einmal schreiben?</h2>
+    <p>Wie war der Abend, nachdem du die letzte Nachricht abgeschickt hattest? Wenn du danach stundenlang aufs Handy geschaut hast, ist das ein guter Grund, den nächsten Entwurf erst mal liegen zu lassen.</p>
+    <p>Vielleicht steht im Chat schon alles, was dir wichtig war. Du kannst es dabei belassen. Hat die Person um Ruhe gebeten oder dich blockiert, lass den Kontakt auch auf anderen Wegen ruhen.</p>
     <?php
     $messages = [
-        'Ich möchte wissen, wo wir stehen' => 'Hey, ich vermisse unsere Treffen. Seit ein paar Wochen höre ich nichts mehr von dir. Möchtest du noch Kontakt mit mir? Eine kurze Antwort würde mir helfen.',
-        'Ich möchte sagen, wie es mir geht' => 'Unsere Freundschaft bedeutet mir viel. Dass meine Nachrichten unbeantwortet bleiben, tut mir weh. Ich weiß gerade nicht, woran ich bin.',
-        'Ich möchte mich verabschieden' => 'Ich merke, dass mir das Warten schwerfällt. Ich werde mich jetzt nicht mehr melden. Die Zeit mit dir war mir wichtig. Ich wünsche dir alles Gute.',
+        'Ich möchte wissen, wo wir stehen' => 'Hey, ich vermisse unsere Treffen. Möchtest du mich noch sehen? Ich würde gern wissen, woran ich bin.',
+        'Ich möchte sagen, wie es mir geht' => 'Ich hab mir Sorgen um dich gemacht. Inzwischen frag ich mich, ob unsere Freundschaft für dich vorbei ist. Dass ich das nur raten kann, tut mir weh.',
+        'Ich möchte mich verabschieden' => 'Ich merke, dass mir das Warten nicht guttut. Ich werde mich jetzt nicht mehr melden. Ich bin froh, dass wir die Zeit zusammen hatten. Mach’s gut.',
     ];
     require __DIR__ . '/../messages.php';
     ?>
 </section>
 <section>
-    <h2>Und wenn es still bleibt?</h2>
-    <p>Du kannst jemanden vermissen und schon wieder eigene Pläne machen. Vielleicht verabredest du dich nächsten Dienstag mit jemand anderem.</p>
-    <p>Falls irgendwann eine Nachricht kommt, kannst du dir dann Zeit nehmen. Ob du dann reden möchtest, wieder Nähe suchst oder lieber Abstand hältst, entscheidest du.</p>
+    <h2>Wie verabschiede ich mich allein?</h2>
+    <p>„Wenn ich gewusst hätte, dass wir uns an dem Abend zum letzten Mal sehen, hätte ich dir noch gesagt …“</p>
+    <p>Wenn du magst, schreib den Satz für dich weiter. Was wirst du vermissen? Worüber bist du noch sauer? Der Brief bleibt bei dir. Auch die Stellen, die du der anderen Person nie so sagen würdest.</p>
+    <p>Gerade an den Tagen, an denen ihr euch sonst gesehen habt, kann die Lücke groß sein. Wem könntest du erzählen, wie eure Dienstage waren?</p>
+</section>
+<section>
+    <h2>Wochen später kommt ein „Hey“.</h2>
+    <p>Du freust dich. Und merkst, wie du schon wieder auf die nächste Nachricht wartest. Wie viel Nähe möchtest du jetzt eigentlich?</p>
+    <p>„Ich freu mich, von dir zu hören. Bevor wir uns wieder verabreden, würde ich gern verstehen, warum du damals weg warst.“</p>
+    <p>Ist das schon öfter so gelaufen? Du kannst eine Einladung ausschlagen, den Chat stummschalten oder den Kontakt ganz beenden. Auch eine Nachricht, über die du dich gefreut hast, kann erst mal unbeantwortet bleiben.</p>
 </section>

@@ -43,16 +43,16 @@ if (!isset($pages, $page, $title, $links)) {
                 <p class="eyebrow"><?= $page === 'start' ? 'Freundschaft &amp; Dating' : 'Ghosting' ?></p>
                 <h1><?= $page === 'start' ? 'Ghosting' : $title ?></h1>
                 <?php if ($page === 'start'): ?>
-                    <p class="intro">Eine Nachricht bleibt unbeantwortet. Dann noch eine. Was passiert auf beiden Seiten, wenn der Kontakt abbricht?</p>
+                    <p class="intro">Ihr habt euch mit „Bis nächste Woche“ verabschiedet. Das ist jetzt einen Monat her.</p>
                 <?php elseif ($page === 'betroffene'): ?>
-                    <p class="intro">Du vermisst jemanden und weißt nicht, woran du bist. Wie gehst du mit dem Warten um?</p>
+                    <p class="intro">„Ich würde einfach gern wissen, ob wir noch befreundet sind.“</p>
                 <?php elseif ($page === 'kontaktabbruch'): ?>
-                    <p class="intro">Vielleicht weißt du längst, was du willst. Nur der erste Satz fehlt dir noch.</p>
+                    <p class="intro">„Ich hab die Nachricht so oft angefangen. Und dann war’s mir irgendwann peinlich, mich überhaupt noch zu melden.“</p>
                 <?php else: ?>
                     <p class="intro">Hier findest du die drei Seiten von Ghostex.</p>
                 <?php endif; ?>
                 <?php if ($page === 'betroffene' || $page === 'kontaktabbruch'): ?>
-                    <a class="jump" href="#nachrichten">Was könnte ich schreiben?</a>
+                    <a class="jump" href="#<?= $page === 'betroffene' ? 'heute' : 'abschied' ?>"><?= $page === 'betroffene' ? 'Was hilft mir heute Abend?' : 'Wie kann ich mich verabschieden?' ?></a>
                 <?php endif; ?>
             </div>
             <?php require __DIR__ . '/profiles.php'; ?>
