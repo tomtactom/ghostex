@@ -96,7 +96,7 @@ if (!isset($pages, $page, $title, $links)) {
     <script src="/assets/menu.js" defer></script>
     <script src="/assets/copy.js?v=3" defer></script>
     <?php if (isset($pages[$page]) && $page !== 'start'): ?>
-        <script src="/assets/guide.js?v=2" defer></script>
+        <script src="/assets/guide.js?v=3" defer></script>
     <?php endif; ?>
 </body>
 </html>

@@ -58,7 +58,7 @@ Leere optionale Felder bleiben unsichtbar. Bei einem anderen Verantwortlichen, z
 | --- | --- |
 | `index.php`, `impressum.php`, `datenschutz.php` | Öffentliche PHP-Einstiege |
 | `inc/layout.php`, `inc/meta.php`, `inc/config.php`, `inc/legal.php` | Gemeinsames Layout, Metadaten, Konfiguration und Rechtstexte |
-| `inc/pages/`, `inc/guide.php` | Texte und Themenzuordnung. Jeder Themenschlüssel entspricht der ID des ersten Abschnitts. Weitere IDs ergänzen ihn. |
+| `inc/pages/`, `inc/guide.php` | Texte und Themenzuordnung. Je Perspektive gibt es drei Gruppen mit je drei Einstiegen. Jeder Themenschlüssel entspricht der ID des ersten Abschnitts. Weitere IDs ergänzen ihn. |
 | `inc/contact.php`, `inc/messages.php`, `inc/notiz.php` | Entscheidungshilfen und Schreibbereiche |
 | `inc/notes.php` | Studien mit DOI, Einordnung der Forschung und Beratung |
 | `assets/` | Lokale Schriften, SVGs, Vorschaubild, CSS und JavaScript |

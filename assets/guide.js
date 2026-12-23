@@ -50,25 +50,34 @@
     render(location.hash, choices.has(location.hash));
 })();
 
-// A boundary or repeated attempts take the writing prompts out of this view.
+
+// Keep the selected boundary when its explanation is collapsed.
+// A new choice or an explicit reset changes it. Nothing is persisted.
 for (const contact of document.querySelectorAll('.contact')) {
     const examples = contact.parentElement.querySelector('.messages');
     const choices = [...contact.querySelectorAll('details')];
-    for (const choice of choices) {
-        choice.addEventListener('toggle', () => {
-            if (choice.open) {
-                for (const other of choices) if (other !== choice) other.open = false;
-            }
-            const rest = !!contact.querySelector('[data-rest][open]');
-            examples.hidden = rest;
-            const invitation = document.querySelector('.invitation');
-            if (invitation) {
-                invitation.hidden = rest;
-                document.querySelector('.pause').hidden = !rest;
-                for (const id of ['gespraech', 'gehen']) {
-                    document.getElementById(id).classList.toggle('paused', rest);
-                }
-            }
-        });
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'reset-contact';
+    reset.textContent = 'Kontaktangabe zurücksetzen';
+    contact.append(reset);
+    function select(choice) {
+        const rest = !!choice?.hasAttribute('data-rest');
+        examples.hidden = rest;
+        reset.hidden = !rest;
+        for (const other of choices) {
+            if (other !== choice) other.open = false;
+            other.classList.toggle('selected', rest && other === choice);
+        }
+        for (const el of document.querySelectorAll('[data-outreach]')) el.hidden = rest;
+        for (const el of document.querySelectorAll('[data-paused]')) el.hidden = !rest;
     }
+    reset.addEventListener('click', () => {
+        select(null);
+        choices[0].querySelector('summary').focus();
+    });
+    for (const choice of choices) {
+        choice.addEventListener('toggle', () => { if (choice.open) select(choice); });
+    }
+    select(contact.querySelector('[open]'));
 }

@@ -34,6 +34,17 @@ with tempfile.TemporaryDirectory() as root:
     for clean in (True, False):
         for page in ['', 'betroffene', 'kontaktabbruch']:
             html = render('index', page, clean)
+            if page:
+                ids = re.findall(r' id="([^"]+)"', html)
+                assert len(ids) == len(set(ids)), 'Doppelte ID'
+                topics = re.findall(r'href="#([^"]+)" data-more="([^"]*)" data-next="([^"]*)"', html)
+                keys = {key for key, _, _ in topics}
+                assert len(keys) == len(topics) == 9
+                for key, extra, follow in topics:
+                    assert key in ids and all(part in ids for part in extra.split())
+                    assert not follow or follow in keys
+                for fragment in re.findall(r'href="#([^"]+)"', html):
+                    assert fragment in ids, fragment
             data = json.loads(re.search(r'application/ld\+json">(.*?)</script>', html)[1])
             assert data['url'] in html.split('rel="canonical"')[1].split('>')[0]
     assert 'noindex' in render('index', 'unknown')

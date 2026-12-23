@@ -19,7 +19,7 @@ $alt = 'Zwei einander zugewandte Gesichter aus blauen und terrakottafarbenen Lin
     <meta name="referrer" content="no-referrer">
     <link rel="icon" type="image/svg+xml" href="/assets/img/zeichen.svg">
     <link rel="stylesheet" href="/assets/css/style.css">
-    <link rel="stylesheet" href="/assets/css/guide.css?v=2">
+    <link rel="stylesheet" href="/assets/css/guide.css?v=3">
     <link rel="stylesheet" href="/assets/css/site.css">
 <?php if ($page !== '404'): ?>
     <link rel="canonical" href="<?= gxEscape($canonical) ?>">
